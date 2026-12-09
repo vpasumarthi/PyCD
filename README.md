@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/pycd-logo-dark.svg">
+    <img src="docs/images/pycd-logo.svg" alt="PyCD: Python-based Charge Dynamics" width="420">
+  </picture>
+</p>
+
 Python-based Charge Dynamics (PyCD)
 ===================================
 [//]: # (Badges)
