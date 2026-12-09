@@ -8,7 +8,7 @@
 Python-based Charge Dynamics (PyCD)
 ===================================
 [//]: # (Badges)
-[![Travis Build Status](https://travis-ci.com/vpasumarthi/PyCD.svg?branch=master)](https://travis-ci.com/vpasumarthi/PyCD)
+[![Tests](https://github.com/vpasumarthi/PyCD/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/vpasumarthi/PyCD/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/License-MPL%202.0-brightgreen.svg)](https://opensource.org/licenses/MPL-2.0)
 [![Version](https://img.shields.io/badge/version-v4.0-blue)](https://github.com/vpasumarthi/PyCD/tree/v4.0)
 [![python](https://img.shields.io/badge/python-3.7%2B-blue)](https://github.com/vpasumarthi/PyCD)
