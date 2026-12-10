@@ -3055,17 +3055,25 @@ class Analysis(object):
                                species_avg_sd_array[traj_index,
                                                     self.trim_length:-self.trim_length,
                                                     species_index])
+            # MSD slope (angstrom^2/ns) to diffusivity D (cm^2/s); the Einstein
+            # relation gives mobility mu = D / kBT (cm^2/V.s, with kBT in eV).
             slope = np.mean(slope_data[:, species_index])
             species_diff = (slope * constants.ANG2CM ** 2
-                            * constants.SEC2NS / (2 * self.n_dim) / self.kBT)
-            prefix_list.append(
-                        f'Estimated value of {species_type} diffusivity is: {species_diff:.3e} cm2/Vs\n')
+                            * constants.SEC2NS / (2 * self.n_dim))
+            species_mobility = species_diff / self.kBT
             slope_sem = (np.std(slope_data[:, species_index])
                          / np.sqrt(self.n_traj))
             species_diff_sem = (slope_sem * constants.ANG2CM ** 2
-                                * constants.SEC2NS / (2 * self.n_dim) / self.kBT)
+                                * constants.SEC2NS / (2 * self.n_dim))
+            species_mobility_sem = species_diff_sem / self.kBT
             prefix_list.append(
-                f'Standard error of mean in {species_type} diffusivity is: {species_diff_sem:.3e} cm2/Vs\n')
+                f'Estimated value of {species_type} diffusivity is: {species_diff:.3e} cm2/s\n')
+            prefix_list.append(
+                f'Standard error of mean in {species_type} diffusivity is: {species_diff_sem:.3e} cm2/s\n')
+            prefix_list.append(
+                f'Estimated value of {species_type} mobility (Einstein relation) is: {species_mobility:.3e} cm2/V.s\n')
+            prefix_list.append(
+                f'Standard error of mean in {species_type} mobility (Einstein relation) is: {species_mobility_sem:.3e} cm2/V.s\n')
         prefix = ''.join(prefix_list)
         print_time_elapsed = 1
         generate_report(self.start_time, dst_path, report_file_name,
