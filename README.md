@@ -17,6 +17,8 @@ Python-based Charge Dynamics (PyCD)
 
 Open-source, cross-platform application supporting lattice-based kinetic Monte Carlo simulations in crystalline systems
 
+![PyCD workflow: set up, pre-production, the KMC engine event loop and analysis](docs/images/pycd_architecture.png)
+
 Documentation available at [`pycd.readthedocs.io`](https://pycd.readthedocs.io/en/latest/).
 
 ## Package Installation
