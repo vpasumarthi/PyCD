@@ -15,7 +15,7 @@ Python-based Charge Dynamics (PyCD)
 [![Documentation Status](https://readthedocs.org/projects/pycd/badge/?version=latest)](https://pycd.readthedocs.io/en/latest/?badge=latest)
 [![DOI](https://zenodo.org/badge/90578885.svg)](https://zenodo.org/badge/latestdoi/90578885)
 
-Open-source, cross-platform application supporting lattice-based kinetic Monte Carlo simulations in crystalline systems
+Open-source software for lattice-based kinetic Monte Carlo simulations of interacting charge carriers in crystalline materials.
 
 ![PyCD workflow: set up, pre-production, the KMC engine event loop and analysis](docs/images/pycd_architecture.png)
 
@@ -30,6 +30,27 @@ A simulation runs in four steps, shown as the four rows of the figure. Each step
 
 Polaron hopping is the event class implemented today. Photon absorption, exciton dissociation, recombination and surface redox, also shown in the engine, are planned extensions toward simulating how charge carriers are generated, move and react in a photoelectrode.
 
+## Scientific purpose
+
+PyCD was developed to study how microscopic polaron-hopping processes determine collective charge transport in oxide photoelectrodes. It connects hopping parameters obtained from electronic-structure calculations to carrier trajectories and transport properties, accounting for changes in the electrostatic environment as carriers move.
+
+The implementation combines crystal-specific hopping networks, Ewald electrostatic energy changes, and Marcus/Holstein hopping rates. For a fixed lattice, geometric electrostatic terms can be precomputed and the energy change associated with a candidate hop evaluated directly. The published model also includes dopant-dependent site-energy shifts.
+
+## Scientific applications
+
+PyCD supplied the kinetic Monte Carlo simulations in two BiVO4 transport studies:
+
+- [Liu et al. (2018), *Bimodal hole transport in bulk BiVO4 from computation*](https://doi.org/10.1039/C7TA10170H): fast local hole motion coexists with slower long-range transport because transport across the network requires slower connecting pathways.
+- [Pasumarthi et al. (2019), *Charge carrier transport dynamics in W/Mo-doped BiVO4*](https://doi.org/10.1039/C8TA09899A): under the studied conditions, the conductivity benefit of W/Mo doping arises mainly from increased carrier concentration, with little change in hopping barriers or mobility. Appendix V describes the implementation under its earlier name, **PyCT (Python-based Charge Transport)**.
+
+These studies combine electronic-structure calculations with PyCD transport simulations. PyCD implements the charge-transport model; it does not perform the underlying electronic-structure calculations.
+
+## Vision and scope
+
+The broader research vision is to connect carrier generation, separation, transport, recombination, and interfacial reactivity to guide the design of crystal facets, interfaces, and dopant distributions for solar-energy conversion. The implemented charge-transport model provides a foundation for that program. Coupled optical generation, recombination, and surface-reaction modeling remain extensions of this scope.
+
+PyCD builds on established kinetic Monte Carlo, electrostatic, and electron-transfer methods. Its contribution is their integration for interacting carrier transport and the scientific questions addressed with that implementation.
+
 Documentation available at [`pycd.readthedocs.io`](https://pycd.readthedocs.io/en/latest/).
 
 ## Package Installation
@@ -43,7 +64,7 @@ $ git clone https://github.com/vpasumarthi/PyCD.git
 # Navigate to root directory
 $ cd PyCD
 
-# Perform a local installation of package with Pip 
+# Perform a local installation of package with Pip
 $ pip install -e .
 ```
 
@@ -76,8 +97,8 @@ Copyright (c) 2020, Viswanath Pasumarthi
 
 
 #### Acknowledgements
- 
-Project based on the 
+
+Project based on the
 [Computational Molecular Science Python Cookiecutter](https://github.com/molssi/cookiecutter-cms) version 1.1.
 
 
